@@ -18,11 +18,21 @@ You paid a small tuition early, while the stakes were small. Keep the lesson, le
 — Me"""
 
 
+def validate(text: str) -> str:
+    """Gate check: 1-700 characters, not only whitespace."""
+    if not 1 <= len(text) <= 700:
+        raise ValueError(f"letter is {len(text)} characters, gate is 1-700")
+    if not text.strip():
+        raise ValueError("letter is only whitespace")
+    return text
+
+
 def main() -> None:
-    assert 1 <= len(LETTER) <= 700, len(LETTER)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LETTER)
+    text = validate(LETTER)
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(text)
 
 
 if __name__ == "__main__":
